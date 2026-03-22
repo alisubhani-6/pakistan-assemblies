@@ -24,10 +24,13 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-8^)%%)m4f@f)nk(a@3pfnrnkh5hr5sm0t7mbw^)x2s$2n7-#hy'
+SECRET_KEY = os.environ.get(
+    'SECRET_KEY',
+    'django-insecure-default-key'  # fallback for local dev
+)
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = False
+DEBUG = os.environ.get('DEBUG', 'False') == 'True'
 
 ALLOWED_HOSTS = ['.vercel.app']
 
