@@ -182,10 +182,12 @@ class Resolution(models.Model):
     description = models.TextField()
 
     provincial_assembly = models.ForeignKey(
-        ProvincialAssembly,
-        on_delete=models.CASCADE,
-        related_name="resolutions"
-    )
+    ProvincialAssembly,
+    on_delete=models.CASCADE,
+    null=True,
+    blank=True,
+    related_name="resolutions"
+)
     national_assembly = models.ForeignKey(
         NationalAssembly,
         on_delete=models.SET_NULL,

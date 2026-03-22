@@ -1,0 +1,14 @@
+{
+  "builds": [
+    {
+      "src": "assembly_project/asgi.py",
+      "use": "@vercel/python"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "assembly_project/asgi.py"
+    }
+  ]
+}
